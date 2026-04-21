@@ -42,8 +42,9 @@ def _progress_summary(progress_records: List[DailyProgress]) -> str:
 
 
 class ReportingAgent:
-    def __init__(self, client: anthropic.Anthropic):
+    def __init__(self, client: anthropic.AnthropicVertex, model: str = "claude-opus-4-7@20250514"):
         self.client = client
+        self.model = model
 
     def generate_report(
         self,
@@ -81,7 +82,7 @@ class ReportingAgent:
         ]
 
         response = self.client.messages.create(
-            model="claude-opus-4-7",
+            model=self.model,
             max_tokens=4000,
             thinking={"type": "adaptive"},
             system=system,

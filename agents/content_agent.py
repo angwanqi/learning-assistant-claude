@@ -51,8 +51,9 @@ def _plan_summary(plan: LearningPlan) -> str:
 
 
 class ContentAgent:
-    def __init__(self, client: anthropic.Anthropic):
+    def __init__(self, client: anthropic.AnthropicVertex, model: str = "claude-opus-4-7@20250514"):
         self.client = client
+        self.model = model
 
     def generate_day_content(
         self, plan: LearningPlan, day_plan: DayPlan, learner_name: str
@@ -79,7 +80,7 @@ class ContentAgent:
 
         full_text = ""
         with self.client.messages.stream(
-            model="claude-opus-4-7",
+            model=self.model,
             max_tokens=16000,
             thinking={"type": "adaptive"},
             system=system,

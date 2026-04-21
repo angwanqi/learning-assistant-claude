@@ -25,13 +25,15 @@ SAMPLE_DOCS = Path("sample_docs")
 # ---------------------------------------------------------------------------
 
 def _check_api_key() -> None:
-    if not os.getenv("ANTHROPIC_API_KEY"):
+    if not os.getenv("ANTHROPIC_VERTEX_PROJECT_ID"):
         console.print(
             Panel(
-                "ANTHROPIC_API_KEY is not set.\n\n"
-                "Copy [bold].env.example[/bold] to [bold].env[/bold] and add your key:\n"
-                "  cp .env.example .env",
-                title="[bold red]Missing API Key",
+                "ANTHROPIC_VERTEX_PROJECT_ID is not set.\n\n"
+                "Edit [bold].env[/bold] and set your Google Cloud project ID and region:\n"
+                "  ANTHROPIC_VERTEX_PROJECT_ID=your-gcp-project-id\n"
+                "  CLOUD_ML_REGION=us-east5\n\n"
+                "You also need Google Cloud credentials (run [bold]gcloud auth application-default login[/bold])",
+                title="[bold red]Missing Vertex AI Configuration",
                 border_style="red",
             )
         )

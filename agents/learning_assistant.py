@@ -1,7 +1,8 @@
+import os
 import uuid
 from typing import Optional, List
 
-import anthropic
+from anthropic import AnthropicVertex
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -18,13 +19,20 @@ from agents.reporting_agent import ReportingAgent
 console = Console()
 
 
+_DEFAULT_MODEL = "claude-opus-4-7@20250514"
+
+
 class LearningAssistant:
     def __init__(self):
-        self.client = anthropic.Anthropic()
+        project_id = os.environ.get("ANTHROPIC_VERTEX_PROJECT_ID")
+        region = os.environ.get("CLOUD_ML_REGION", "us-east5")
+        model = os.environ.get("VERTEX_MODEL", _DEFAULT_MODEL)
+
+        self.client = AnthropicVertex(project_id=project_id, region=region)
         self.store = LearnerStore()
-        self.planning_agent = PlanningAgent(self.client)
-        self.content_agent = ContentAgent(self.client)
-        self.reporting_agent = ReportingAgent(self.client)
+        self.planning_agent = PlanningAgent(self.client, model=model)
+        self.content_agent = ContentAgent(self.client, model=model)
+        self.reporting_agent = ReportingAgent(self.client, model=model)
 
     # --- Learner Management ---
 

@@ -31,8 +31,9 @@ def _strip_json(text: str) -> str:
 
 
 class PlanningAgent:
-    def __init__(self, client: anthropic.Anthropic):
+    def __init__(self, client: anthropic.AnthropicVertex, model: str = "claude-opus-4-7@20250514"):
         self.client = client
+        self.model = model
 
     def create_plan(self, learner: LearnerProfile, num_days: int) -> LearningPlan:
         system = [
@@ -82,7 +83,7 @@ class PlanningAgent:
         )
 
         response = self.client.messages.create(
-            model="claude-opus-4-7",
+            model=self.model,
             max_tokens=8000,
             thinking={"type": "adaptive"},
             system=system,
