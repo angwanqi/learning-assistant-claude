@@ -1,0 +1,56 @@
+POSITION: Senior Enterprise Account Executive
+COMPANY: NovaSphere AI
+DEPARTMENT: Enterprise Sales
+LOCATION: San Francisco, CA (Hybrid)
+REPORTS TO: VP of Enterprise Sales
+
+ABOUT NOVASPHERE AI
+NovaSphere AI is a Series C AI platform company ($120M raised) that provides an enterprise-grade
+AI operations platform. Our products help Fortune 1000 companies govern, deploy, and scale AI
+across their organizations. We are growing revenue 3x YoY and expanding our enterprise sales team.
+
+ROLE OVERVIEW
+We are looking for a high-performing Senior Enterprise Account Executive to own a territory of
+strategic accounts (1,000+ employee companies). You will sell our AI governance, model management,
+and AI observability platform to Chief Data Officers, CTOs, VP of AI/ML, and IT leadership.
+This is a complex, consultative sale with avg. deal sizes of $300K–$1.5M ACV.
+
+KEY RESPONSIBILITIES
+- Own a named account territory of 50–75 enterprise accounts
+- Drive full-cycle sales from prospecting through negotiation and close
+- Build multi-threaded relationships across technical buyers (ML engineers, data teams) and
+  business buyers (CDO, CTO, CFO, Chief AI Officer)
+- Run discovery, technical evaluations, and executive business reviews
+- Partner with Solutions Engineers for technical deep-dives and POCs
+- Navigate complex procurement, legal, and security review processes (often 6–18 month cycles)
+- Forecast accurately using MEDDPICC qualification framework
+- Collaborate with Customer Success to ensure successful deployment and expansion
+- Represent NovaSphere at industry events (AI Summit, Gartner Data & Analytics, etc.)
+
+REQUIREMENTS
+- 5+ years of enterprise SaaS sales experience with deals >$250K ACV
+- Proven track record of consistent quota attainment in enterprise segment
+- Experience selling to technical and executive buyers (CDO, CTO, VP Engineering)
+- Familiarity with AI/ML concepts (not required to code, but must hold credible conversations)
+- Experience with complex procurement cycles including security reviews and MSAs
+- Strong executive presence and presentation skills
+- MEDDIC/MEDDPICC methodology experience required
+
+PREFERRED QUALIFICATIONS
+- Experience at an AI, data, or MLOps company
+- Background selling platform/infrastructure vs. point solutions
+- Existing relationships with Fortune 500 data/AI leadership
+- Understanding of AI governance, model risk management, or responsible AI concepts
+
+COMPENSATION
+- Base: $140,000–$160,000
+- OTE: $280,000–$320,000 (uncapped)
+- Equity: 0.02–0.05% options
+- Benefits: Full medical/dental/vision, 401k match, unlimited PTO
+
+KEY METRICS / SUCCESS CRITERIA (First 90 Days)
+- Complete NovaSphere AI certification program
+- Shadow 5+ enterprise deals in-flight with senior AEs
+- Build initial pipeline of $2M+ qualified opportunities
+- Develop account plans for top 10 target accounts
+- Deliver a mock executive business review to VP of Sales by Day 60

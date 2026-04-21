@@ -1,0 +1,159 @@
+NOVASPHERE AI — ENTERPRISE SALES ONBOARDING GUIDE
+Version 2.4 | Sales Enablement Team
+
+=============================================================
+WELCOME TO NOVASPHERE AI
+=============================================================
+
+Congratulations on joining NovaSphere AI! This guide covers everything you need to know to
+ramp up effectively as an Enterprise Account Executive. Our goal is for you to be fully
+productive — running your own enterprise deals independently — within 90 days.
+
+=============================================================
+SECTION 1: COMPANY OVERVIEW
+=============================================================
+
+OUR MISSION
+NovaSphere AI exists to make enterprise AI trustworthy, observable, and governable. We believe
+AI will transform every major industry, but only if organizations can manage it responsibly.
+
+OUR PRODUCTS
+
+1. NovaSphere Govern
+   - AI policy engine for enterprise-wide AI governance
+   - Automated compliance checks for ISO 42001, EU AI Act, NIST AI RMF
+   - Integrations with AWS SageMaker, Azure ML, Databricks, and Google Vertex AI
+   - Target buyer: Chief AI Officer, Chief Risk Officer, Legal/Compliance teams
+
+2. NovaSphere Observe
+   - Real-time monitoring of AI models in production
+   - Detects drift, bias, hallucinations, and performance degradation
+   - Root cause analysis and automated alerting
+   - Target buyer: VP of ML/AI Engineering, Head of Data Science, MLOps teams
+
+3. NovaSphere Deploy
+   - Model registry and deployment automation
+   - A/B testing, canary deployments, and rollback
+   - Full audit trail for model lineage
+   - Target buyer: VP Engineering, CTO, MLOps/Platform teams
+
+PLATFORM PRICING MODEL
+- Platform license: $150K–$400K base (enterprise-wide access)
+- Consumption add-ons: based on number of models monitored and API calls
+- Professional Services: $50K–$200K for implementation
+- Typical Year 1 deal: $300K–$600K | Expansion Year 2+: 2–3x
+
+COMPETITIVE LANDSCAPE
+- Fiddler AI: Strong on model monitoring, weak on governance; mostly data science buyers
+- Arthur AI: Research-heavy, less enterprise-ready; limited deployment automation
+- Weights & Biases: MLflow/experiment tracking focused; not governance/production
+- WhyLabs: Open-source heritage, SMB-focused, limited enterprise features
+- DataRobot: Full AutoML platform (overkill), not AI governance-specific
+- Build vs. Buy: Our most common competition; use ROI calculator and risk arguments
+
+OUR DIFFERENTIATORS
+1. Only platform that unifies governance + observability + deployment in one system
+2. Pre-built compliance frameworks (EU AI Act, ISO 42001) — competitors build from scratch
+3. Multi-cloud, multi-framework (AWS, Azure, GCP, Databricks, Snowflake, HuggingFace)
+4. Enterprise-grade security: SOC 2 Type II, HIPAA, FedRAMP In Progress
+5. Fastest time-to-value: typical deployment 2–4 weeks vs. 3–6 months for alternatives
+
+=============================================================
+SECTION 2: SALES PROCESS AT NOVASPHERE
+=============================================================
+
+OUR SALES METHODOLOGY: MEDDPICC
+We use MEDDPICC rigorously. Every deal must have all fields populated in Salesforce.
+
+M — Metrics: Quantified business outcomes (e.g., "Reduce model failure incidents by 60%",
+    "Cut compliance audit preparation from 3 months to 2 weeks")
+E — Economic Buyer: Typically CDO, CTO, or Chief AI Officer. Must be identified by Stage 2.
+D — Decision Criteria: Technical (integrations, security, scalability) and business (ROI, risk)
+D — Decision Process: Procurement timeline, legal review, security review, board approval
+P — Paper Process: MSA, DPA, SOW — legal review averages 3–6 weeks at enterprise accounts
+I — Identify Pain: AI governance risk, compliance pressure, model failures, lack of visibility
+C — Champion: Must have a named, validated champion who will sell internally for us
+C — Competition: Always identify and address; never assume single-vendor evaluation
+
+SALES STAGES IN SALESFORCE
+1. Discovery (10%): Initial meeting, pain identified, economic buyer known
+2. Qualified (25%): MEDDPICC partially complete, next steps agreed
+3. Technical Validation (50%): POC or technical deep-dive complete, technical win
+4. Business Case (65%): ROI model presented and accepted, procurement engaged
+5. Negotiation (80%): MSA and commercial terms in negotiation
+6. Closed Won (100%) / Closed Lost
+
+AVERAGE SALES CYCLE: 6–12 months (enterprise), 3–6 months (mid-market/land)
+
+REQUIRED SELLING TOOLS
+- CRM: Salesforce (source of truth — must be updated same day)
+- Prospecting: ZoomInfo, LinkedIn Sales Navigator, 6sense (intent data)
+- Conversation Intelligence: Gong (all calls auto-recorded, review your own calls weekly)
+- Email Sequencing: Outreach.io
+- Presentation: Custom PowerPoint decks from /Sales/Templates in Google Drive
+- Demo Environment: talk to your SE for sandbox access (never demo in production)
+
+=============================================================
+SECTION 3: KEY INTERNAL STAKEHOLDERS
+=============================================================
+
+SALES ENGINEERING (SE)
+- Your SE is assigned per deal at Stage 2+
+- SEs run technical discovery, architecture reviews, and POCs
+- Involve SE early: they often surface technical champions
+- SE request form in Slack: #se-requests
+
+CUSTOMER SUCCESS (CS)
+- CS is involved from Stage 4 (Business Case) onward
+- CS owns the Success Plan and implementation timeline
+- Joint EBR (Executive Business Review) template in Google Drive
+
+LEGAL & DEAL DESK
+- All contracts go through Deal Desk (Slack: #deal-desk)
+- Standard MSA review: 2–3 weeks. Custom terms: 4–6 weeks.
+- Discount authority: AE up to 10%, VP up to 20%, CRO approval for >20%
+
+PRODUCT & ENGINEERING
+- Customer feedback collected via Productboard (link in Salesforce)
+- For strategic deals: can request Product roadmap presentation (approval from VP Sales)
+
+=============================================================
+SECTION 4: FIRST 90 DAYS CHECKLIST
+=============================================================
+
+WEEK 1–2: FOUNDATION
+□ Complete IT setup (laptop, Salesforce, Gong, Outreach, Slack)
+□ Shadow 3 discovery calls with senior AEs
+□ Complete NovaSphere product certification (self-paced, ~8 hours in LMS)
+□ Read top 5 customer case studies (saved in /Sales/Case Studies)
+□ Set up 1:1s with your SE, CS counterpart, and SDR
+
+WEEK 3–4: PRODUCT DEPTH
+□ Complete live demo certification with SE team
+□ Attend 2 technical deep-dives or POC kickoffs
+□ Study competitive battlecards for Fiddler, Arthur, and WnB
+□ Role-play discovery call with manager (recorded in Gong for feedback)
+
+MONTH 2: PIPELINE BUILDING
+□ Research and prioritize your 75 named accounts
+□ Build account plans for top 10 accounts
+□ Source $500K+ in pipeline through outbound and SDR collaboration
+□ Deliver mock EBR to VP of Sales (scheduled by Sales Enablement)
+
+MONTH 3: INDEPENDENT EXECUTION
+□ Run 3 discovery calls independently (with manager shadowing)
+□ Achieve $2M+ total pipeline
+□ Close first land deal (or be at Stage 4+ on 2 opportunities)
+□ Complete full NovaSphere AI certification program
+
+=============================================================
+SECTION 5: KEY RESOURCES
+=============================================================
+
+- Sales Playbook: Google Drive → Sales → Playbooks → Enterprise AE Playbook v3.pdf
+- Demo Scripts: Google Drive → Sales → Demo Scripts
+- ROI Calculator: Salesforce → Reports → "AI Risk ROI Calculator Template"
+- Competitive Battlecards: Highspot → Competitive Intelligence
+- Customer Case Studies: Highspot → Customer Stories
+- Product Roadmap (Internal Only): Confluence → Product → Roadmap H2 2024
+- Slack Channels: #sales-wins, #deal-help, #competitive-intel, #product-feedback
