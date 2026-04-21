@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ learner.name }} — Learning Assistant{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p><a href="{{ url_for('dashboard') }}">← Dashboard</a></p>
+  <h1>{{ learner.name }}</h1>
+  <p class="muted">
+    {{ learner.job_title }} · {{ learner.department }} ·
+    Start date: {{ learner.start_date }} ·
+    ID <code>{{ learner.learner_id }}</code>
+  </p>
+</section>
+
+{% if not plan %}
+  <div class="card card-warning">
+    <p>No learning plan yet for this learner.</p>
+  </div>
+{% else %}
+  <section class="card">
+    <h2>Plan overview</h2>
+    <p><strong>Total days:</strong> {{ plan.total_days }}</p>
+    <p><strong>Skill gap analysis:</strong> {{ plan.skill_gap_analysis }}</p>
+    <h3>Overall goals</h3>
+    <ul>
+      {% for g in plan.overall_goals %}<li>{{ g }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Day-by-day plan</h2>
+    <div class="day-grid">
+      {% for entry in day_states %}
+        {% set d = entry.day %}
+        {% set s = entry.status %}
+        <a class="day-card{% if d.milestone %} milestone{% endif %}"
+           href="{{ url_for('day_content', learner_id=learner.learner_id, day=d.day) }}">
+          <div class="day-card-header">
+            <span class="day-num">Day {{ d.day }}</span>
+            {% if d.milestone %}<span class="badge milestone-badge">Milestone</span>{% endif %}
+          </div>
+          <h3>{{ d.theme }}</h3>
+          <p class="muted topics">{{ d.topics[:3] | join(' · ') }}{% if d.topics|length > 3 %} · +{{ d.topics|length - 3 }} more{% endif %}</p>
+          <div class="status-row">
+            <span class="badge {% if s.has_content %}badge-on{% else %}badge-off{% endif %}">Content</span>
+            <span class="badge {% if s.has_progress %}badge-on{% else %}badge-off{% endif %}">Progress</span>
+            <span class="badge {% if s.has_report %}badge-on{% else %}badge-off{% endif %}">Report</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

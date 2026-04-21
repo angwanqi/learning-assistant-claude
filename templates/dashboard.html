@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Learning Assistant{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Onboarding Dashboard</h1>
+  <p class="muted">Personalized, AI-generated learning plans for new hires.</p>
+</section>
+
+{% if config_error %}
+  <div class="card card-warning">
+    <h2>Configuration needed</h2>
+    <p>{{ config_error }}</p>
+  </div>
+{% endif %}
+
+<section class="card">
+  <div class="card-header">
+    <h2>Registered Learners</h2>
+    <a class="btn btn-primary" href="{{ url_for('new_learner') }}">+ Start New Onboarding</a>
+  </div>
+
+  {% if learners %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Job Title</th>
+          <th>Department</th>
+          <th>Plan Days</th>
+          <th>Start Date</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in learners %}
+          <tr>
+            <td><code>{{ l.learner_id }}</code></td>
+            <td>{{ l.name }}</td>
+            <td>{{ l.job_title }}</td>
+            <td>{{ l.department }}</td>
+            <td class="num">{{ l.learning_plan_days }}</td>
+            <td>{{ l.start_date }}</td>
+            <td><a href="{{ url_for('learner_detail', learner_id=l.learner_id) }}">Open →</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="empty">No learners registered yet. Create one to get started.</p>
+  {% endif %}
+</section>
+{% endblock %}

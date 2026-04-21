@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Day {{ day }} — {{ learner.name }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p><a href="{{ url_for('learner_detail', learner_id=learner.learner_id) }}">← Back to plan</a></p>
+  <h1>Day {{ day }}{% if content and content.is_milestone %} · Milestone{% endif %}</h1>
+  {% if content %}
+    <p class="muted">{{ content.theme }}</p>
+  {% endif %}
+</section>
+
+{% if not content %}
+  <div class="card">
+    <h2>Content not yet generated</h2>
+    <p>Generate the day's reading materials, slides, scenario, and quiz now.</p>
+    <form method="post"
+          action="{{ url_for('generate_day', learner_id=learner.learner_id, day=day) }}"
+          data-loading="Generating Day {{ day }} content… (45–120s)">
+      <button class="btn btn-primary" type="submit">Generate Day {{ day }} Content</button>
+    </form>
+  </div>
+{% else %}
+  <div class="card-toolbar">
+    <a class="btn btn-primary" href="{{ url_for('quiz', learner_id=learner.learner_id, day=day) }}">
+      {% if progress %}Update progress / retake quiz{% else %}Take quiz & record progress →{% endif %}
+    </a>
+    {% if progress %}
+      <a class="btn" href="{{ url_for('generate_report', learner_id=learner.learner_id, day=day) }}"
+         data-loading="{% if not report %}Generating progress report…{% else %}Loading report…{% endif %}">
+        {% if report %}View report{% else %}Generate report{% endif %}
+      </a>
+    {% endif %}
+    <form method="post"
+          action="{{ url_for('generate_day', learner_id=learner.learner_id, day=day) }}"
+          data-loading="Regenerating Day {{ day }} content…"
+          onsubmit="return confirm('Regenerate this day\'s content? Existing content will be overwritten.');">
+      <button class="btn btn-ghost" type="submit">Regenerate</button>
+    </form>
+  </div>
+
+  {% set readings = content.get('reading_materials', []) %}
+  {% if readings %}
+    <section class="card">
+      <h2>Reading materials ({{ readings|length }})</h2>
+      {% for r in readings %}
+        <details class="reading" {% if loop.first %}open{% endif %}>
+          <summary><strong>{{ r.title }}</strong></summary>
+          <div class="prose">{{ r.content }}</div>
+          {% if r.key_takeaways %}
+            <h4>Key takeaways</h4>
+            <ul>
+              {% for t in r.key_takeaways %}<li>{{ t }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+        </details>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% set deck = content.get('slide_deck', {}) %}
+  {% if deck and deck.get('slides') %}
+    <section class="card">
+      <h2>Slide deck — {{ deck.title }}</h2>
+      <ol class="slides">
+        {% for slide in deck.slides %}
+          <li class="slide">
+            <h3>{{ slide.title }}</h3>
+            <ul>
+              {% for b in slide.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+            {% if slide.speaker_notes %}
+              <p class="muted speaker-notes"><em>Speaker notes:</em> {{ slide.speaker_notes }}</p>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  {% set scenario = content.get('customer_scenario', {}) %}
+  {% if scenario %}
+    <section class="card">
+      <h2>Customer scenario — {{ scenario.title }}</h2>
+      <p><strong>Background:</strong> {{ scenario.background }}</p>
+      <p><strong>Challenge:</strong> {{ scenario.challenge }}</p>
+      <p><strong>Approach:</strong> {{ scenario.approach }}</p>
+      {% if scenario.common_pitfalls %}
+        <h4>Common pitfalls</h4>
+        <ul>
+          {% for p in scenario.common_pitfalls %}<li>⚠ {{ p }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      {% if scenario.success_criteria %}
+        <h4>Success criteria</h4>
+        <ul>
+          {% for s in scenario.success_criteria %}<li>{{ s }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% set quiz_qs = content.get('quiz', {}).get('questions', []) %}
+  {% if quiz_qs %}
+    <section class="card">
+      <h2>Quiz preview ({{ quiz_qs|length }} questions)</h2>
+      <p class="muted">Open the quiz page to take it and record progress.</p>
+      <a class="btn btn-primary" href="{{ url_for('quiz', learner_id=learner.learner_id, day=day) }}">Take quiz →</a>
+    </section>
+  {% endif %}
+{% endif %}
+{% endblock %}

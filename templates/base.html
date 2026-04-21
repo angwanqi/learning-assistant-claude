@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Learning Assistant{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">LA</span>
+      <span class="brand-text">Enterprise Learning Assistant</span>
+    </a>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="btn btn-primary" href="{{ url_for('new_learner') }}">+ New Onboarding</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% if msgs %}
+        <div class="flash-stack">
+          {% for cat, msg in msgs %}
+            <div class="flash flash-{{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <div id="loading-overlay" hidden>
+    <div class="spinner"></div>
+    <p id="loading-text">Working — this may take a minute…</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('form[data-loading]').forEach(form => {
+      form.addEventListener('submit', () => {
+        const text = form.dataset.loading || 'Working — this may take a minute…';
+        document.getElementById('loading-text').textContent = text;
+        document.getElementById('loading-overlay').hidden = false;
+      });
+    });
+    document.querySelectorAll('a[data-loading]').forEach(link => {
+      link.addEventListener('click', () => {
+        const text = link.dataset.loading || 'Working — this may take a minute…';
+        document.getElementById('loading-text').textContent = text;
+        document.getElementById('loading-overlay').hidden = false;
+      });
+    });
+  </script>
+</body>
+</html>

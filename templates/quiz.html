@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Quiz · Day {{ day }} — {{ learner.name }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p><a href="{{ url_for('day_content', learner_id=learner.learner_id, day=day) }}">← Back to Day {{ day }}</a></p>
+  <h1>Day {{ day }} — Record Progress</h1>
+  <p class="muted">{{ content.theme }}</p>
+</section>
+
+<form method="post" class="card form-stack"
+      data-loading="Saving progress and generating report…">
+
+  {% if readings %}
+    <h2>Reading materials</h2>
+    <p class="muted">Tick everything you completed.</p>
+    <div class="check-list">
+      {% for r in readings %}
+        <label class="check-label">
+          <input type="checkbox" name="reading_{{ r.title }}" checked>
+          {{ r.title }}
+        </label>
+      {% endfor %}
+    </div>
+    <hr>
+  {% endif %}
+
+  {% if scenario %}
+    <h2>Customer scenario</h2>
+    <p><strong>{{ scenario.title }}</strong></p>
+    <p class="muted">{{ scenario.challenge }}</p>
+    <label class="check-label">
+      <input type="checkbox" name="scenario_done" checked>
+      I worked through this scenario
+    </label>
+    <hr>
+  {% endif %}
+
+  {% if questions %}
+    <h2>Quiz ({{ questions|length }} questions)</h2>
+    <ol class="quiz-list">
+      {% for q in questions %}
+        {% set qnum = q.get('question_number', loop.index) %}
+        <li class="quiz-q">
+          <p class="q-text"><strong>Q{{ qnum }}.</strong> {{ q.question }}</p>
+          <div class="q-options">
+            {% for letter, text in q.get('options', {}).items() %}
+              <label class="radio-label">
+                <input type="radio" name="q_{{ qnum }}" value="{{ letter }}" required>
+                <span class="opt-letter">{{ letter }}</span>
+                <span>{{ text }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+    <hr>
+  {% endif %}
+
+  <h2>Reflection</h2>
+  <label>Notes (optional)
+    <textarea name="notes" rows="3" placeholder="Anything you want to remember about today…"></textarea>
+  </label>
+  <label>Time spent today (minutes)
+    <input type="number" name="time_spent" min="0" max="600" value="60">
+  </label>
+
+  <div class="actions">
+    <a class="btn" href="{{ url_for('day_content', learner_id=learner.learner_id, day=day) }}">Cancel</a>
+    <button class="btn btn-primary" type="submit">Submit & generate report</button>
+  </div>
+</form>
+{% endblock %}

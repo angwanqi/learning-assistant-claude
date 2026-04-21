@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}New Onboarding — Learning Assistant{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>New Employee Onboarding</h1>
+  <p class="muted">Provide the learner's details and supporting documents. We'll generate a personalized plan.</p>
+</section>
+
+<form method="post" enctype="multipart/form-data" class="card form-stack"
+      data-loading="Analyzing documents and generating your learning plan… (30–90s)">
+
+  <h2>Learner profile</h2>
+  <div class="grid-2">
+    <label>Full name
+      <input type="text" name="name" required value="{{ form.get('name', '') }}">
+    </label>
+    <label>Email
+      <input type="email" name="email" required value="{{ form.get('email', '') }}">
+    </label>
+    <label>Job title
+      <input type="text" name="job_title" required value="{{ form.get('job_title', '') }}">
+    </label>
+    <label>Department
+      <input type="text" name="department" required value="{{ form.get('department', '') }}">
+    </label>
+    <label>Start date
+      <input type="text" name="start_date" placeholder="Today" value="{{ form.get('start_date', '') }}">
+    </label>
+    <label>Plan length (days)
+      <input type="number" name="num_days" min="1" max="90" value="{{ form.get('num_days', '30') }}">
+    </label>
+  </div>
+
+  <hr>
+
+  <h2>Supporting documents</h2>
+  <p class="muted">For each document you can upload a file, paste text, or use the bundled sample.</p>
+
+  {% set fields = [
+    ('resume', 'Resume / CV', 'sample_resume.txt', true),
+    ('job_description', 'Job Description', 'sample_job_description.txt', true),
+    ('onboarding_docs', 'Company Onboarding Docs (optional)', 'sample_onboarding_guide.txt', false),
+    ('knowledge_base', 'Knowledge Base / Product Docs (optional)', '', false),
+  ] %}
+
+  {% for name, label, sample, required in fields %}
+    <fieldset class="doc-field">
+      <legend>{{ label }}{% if required %} <span class="req">*</span>{% endif %}</legend>
+      <label class="file-label">Upload file
+        <input type="file" name="{{ name }}_file" accept=".txt,.md,.text">
+      </label>
+      <label>Or paste text
+        <textarea name="{{ name }}_text" rows="4" placeholder="Paste content here…"></textarea>
+      </label>
+      {% if sample %}
+        <label class="check-label">
+          <input type="checkbox" name="{{ name }}_use_sample">
+          Use bundled sample (<code>{{ sample }}</code>)
+        </label>
+      {% endif %}
+    </fieldset>
+  {% endfor %}
+
+  <div class="actions">
+    <a class="btn" href="{{ url_for('dashboard') }}">Cancel</a>
+    <button class="btn btn-primary" type="submit">Create profile & generate plan</button>
+  </div>
+</form>
+{% endblock %}

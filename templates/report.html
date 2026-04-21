@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Report · Day {{ day }} — {{ learner.name }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p><a href="{{ url_for('day_content', learner_id=learner.learner_id, day=day) }}">← Back to Day {{ day }}</a></p>
+  <h1>Day {{ day }} Progress Report</h1>
+  <p class="muted">{{ learner.name }}</p>
+</section>
+
+{% if not report %}
+  <div class="card card-warning">
+    <p>No report available.</p>
+  </div>
+{% else %}
+  {% set score = report.get('overall_score', 0) %}
+  {% set readiness = report.get('readiness_for_next_day', false) %}
+  {% set cumulative = report.get('cumulative_progress', {}) %}
+  {% set quiz_a = report.get('quiz_analysis', {}) %}
+
+  <section class="card">
+    <div class="report-top">
+      <div class="score-block">
+        <div class="score-circle
+          {% if score >= 80 %}good{% elif score >= 60 %}mid{% else %}low{% endif %}">
+          {{ score }}
+        </div>
+        <p class="muted">Overall score</p>
+      </div>
+      <div class="report-summary">
+        <p>{{ report.get('summary', '') }}</p>
+        <p>
+          <span class="badge {% if readiness %}badge-on{% else %}badge-off{% endif %}">
+            {% if readiness %}Ready for next day{% else %}Needs review{% endif %}
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    {% if report.get('highlights') %}
+      <section class="card">
+        <h2>Highlights</h2>
+        <ul>{% for h in report.highlights %}<li>✓ {{ h }}</li>{% endfor %}</ul>
+      </section>
+    {% endif %}
+
+    {% if report.get('strengths_demonstrated') %}
+      <section class="card">
+        <h2>Strengths</h2>
+        <ul>{% for s in report.strengths_demonstrated %}<li>{{ s }}</li>{% endfor %}</ul>
+      </section>
+    {% endif %}
+
+    {% if report.get('areas_for_improvement') %}
+      <section class="card">
+        <h2>Areas for improvement</h2>
+        <ul>{% for a in report.areas_for_improvement %}<li>• {{ a }}</li>{% endfor %}</ul>
+      </section>
+    {% endif %}
+
+    {% if report.get('recommendations') %}
+      <section class="card">
+        <h2>Recommendations</h2>
+        <ul>{% for r in report.recommendations %}<li>→ {{ r }}</li>{% endfor %}</ul>
+      </section>
+    {% endif %}
+  </div>
+
+  {% if quiz_a %}
+    <section class="card">
+      <h2>Quiz analysis</h2>
+      <p><strong>Score:</strong> {{ quiz_a.get('score', 0) }}%</p>
+      {% if quiz_a.get('strong_areas') %}
+        <h4>Strong areas</h4>
+        <ul>{% for s in quiz_a.strong_areas %}<li>{{ s }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if quiz_a.get('weak_areas') %}
+        <h4>Weak areas</h4>
+        <ul>{% for w in quiz_a.weak_areas %}<li>⚠ {{ w }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if quiz_a.get('misconceptions') %}
+        <h4>Misconceptions</h4>
+        <ul>{% for m in quiz_a.misconceptions %}<li>{{ m }}</li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>Cumulative progress</h2>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">{{ cumulative.get('days_completed', 0) }}</div>
+        <div class="muted">Days completed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">{{ '%.0f'|format(cumulative.get('average_quiz_score', score)) }}%</div>
+        <div class="muted">Avg quiz score</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">{{ cumulative.get('engagement_level', 'N/A') }}</div>
+        <div class="muted">Engagement</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">{% if cumulative.get('on_track') %}Yes{% else %}No{% endif %}</div>
+        <div class="muted">On track</div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
