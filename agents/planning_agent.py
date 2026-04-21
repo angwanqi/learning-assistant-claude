@@ -31,7 +31,7 @@ def _strip_json(text: str) -> str:
 
 
 class PlanningAgent:
-    def __init__(self, client: anthropic.AnthropicVertex, model: str = "claude-opus-4-7@20250514"):
+    def __init__(self, client: anthropic.AnthropicVertex, model: str = "claude-opus-4-7"):
         self.client = client
         self.model = model
 

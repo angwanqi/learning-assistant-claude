@@ -42,7 +42,7 @@ def _progress_summary(progress_records: List[DailyProgress]) -> str:
 
 
 class ReportingAgent:
-    def __init__(self, client: anthropic.AnthropicVertex, model: str = "claude-opus-4-7@20250514"):
+    def __init__(self, client: anthropic.AnthropicVertex, model: str = "claude-opus-4-7"):
         self.client = client
         self.model = model
 

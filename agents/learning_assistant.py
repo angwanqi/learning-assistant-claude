@@ -19,7 +19,7 @@ from agents.reporting_agent import ReportingAgent
 console = Console()
 
 
-_DEFAULT_MODEL = "claude-opus-4-7@20250514"
+_DEFAULT_MODEL = "claude-opus-4-7"
 
 
 class LearningAssistant:
